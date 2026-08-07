@@ -6,6 +6,7 @@ import ProjectEditorialGrid from './components/ProjectEditorialGrid.jsx';
 import WorkIndex from './components/WorkIndex.jsx';
 import ClosingStatement from './components/ClosingStatement.jsx';
 import ImageModal from './components/ImageModal.jsx';
+import ScrollToTop from './components/ScrollToTop.jsx';
 
 export default function App() {
   const [activeModalImg, setActiveModalImg] = useState(null);
@@ -33,6 +34,9 @@ export default function App() {
         {/* 页尾电蓝巨型裁切文字与联系 */}
         <ClosingStatement />
       </main>
+
+      {/* 右下角返回顶部悬浮按钮 */}
+      <ScrollToTop />
 
       {/* 高清放大 Modal */}
       {activeModalImg && (

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { featuredProjects } from '../data/site.js';
+import { featuredProjects, getImageUrl } from '../data/site.js';
 
 export default function ProjectEditorialGrid({ onOpenImage }) {
   return (
@@ -26,11 +26,11 @@ export default function ProjectEditorialGrid({ onOpenImage }) {
               {/* 电蓝双色网点海报，悬停恢复彩色 */}
               <div
                 className="halftone-poster-wrap"
-                onClick={() => onOpenImage(proj.image, proj.name)}
+                onClick={() => onOpenImage(getImageUrl(proj.image), proj.name)}
                 title="点击全屏放大预览"
               >
                 <img
-                  src={proj.image}
+                  src={getImageUrl(proj.image)}
                   alt={proj.name}
                   className="halftone-poster-img"
                   loading="lazy"

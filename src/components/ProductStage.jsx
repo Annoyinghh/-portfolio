@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { featuredProjects } from '../data/site.js';
+import { featuredProjects, getImageUrl } from '../data/site.js';
 
 export default function ProductStage({ onOpenImage }) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -37,14 +37,14 @@ export default function ProductStage({ onOpenImage }) {
           <AnimatePresence mode="wait">
             <motion.img
               key={activeProj.id}
-              src={activeProj.image}
+              src={getImageUrl(activeProj.image)}
               alt={activeProj.name}
               className="stage-screen-img"
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.3 }}
-              onClick={() => onOpenImage(activeProj.image, activeProj.name)}
+              onClick={() => onOpenImage(getImageUrl(activeProj.image), activeProj.name)}
               title="点击全屏查看"
             />
           </AnimatePresence>

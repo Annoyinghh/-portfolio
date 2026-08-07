@@ -1,6 +1,11 @@
-// ============================================================
-// Zixuan Xue — Hermes Agent 风格编辑出版物作品集数据
-// ============================================================
+// 使用 jsDelivr 免费全球 CDN 加速 GitHub 资源
+export const CDN_BASE = 'https://cdn.jsdelivr.net/gh/Annoyinghh/-portfolio@main/public';
+
+export function getImageUrl(path) {
+  if (!path) return '';
+  if (path.startsWith('http://') || path.startsWith('https://')) return path;
+  return `${CDN_BASE}${path}`;
+}
 
 export const profile = {
   name: 'ZIXUAN XUE',
@@ -34,7 +39,7 @@ export const featuredProjects = [
       'USB / Wi-Fi 协议双通道穿透，实现亚秒级长连接心跳与监控',
       '实时系统资源调配、进程管控与远程 CLI 命令即时响应',
     ],
-    image: '/images/netops.png',
+    image: '/images/netops.jpg',
     theme: '#285CFF',
     repo: 'https://github.com/Annoyinghh/NetOps-Repair-App',
     technicalDetails: {
@@ -58,7 +63,7 @@ export const featuredProjects = [
       '原生支持 Anthropic MCP (Model Context Protocol) 协议与 RESTful API',
       '自动化提取实体与跨会话关系知识图谱，提升复杂长文本归因准确率',
     ],
-    image: '/images/agent_memory_real.png',
+    image: '/images/agent_memory_real.jpg',
     theme: '#285CFF',
     repo: 'https://github.com/Annoyinghh/Agent-Memory',
     technicalDetails: {
@@ -82,7 +87,7 @@ export const featuredProjects = [
       'OpenCV 实时视频抓帧与多目标轨迹追踪自动裁切',
       '多算法组合校验与识别结果结构化数据导出',
     ],
-    image: '/images/yolo.png',
+    image: '/images/yolo.jpg',
     theme: '#285CFF',
     repo: 'https://github.com/Annoyinghh/yolov11_car_plate_recognition',
     technicalDetails: {
@@ -106,7 +111,7 @@ export const featuredProjects = [
       '基于 Server-Sent Events (SSE) 的低延时流式打字与表情动作同步',
       '角色人设卡片解析与长对话上下文记忆调度',
     ],
-    image: '/images/aitavern_real.png',
+    image: '/images/aitavern_real.jpg',
     theme: '#285CFF',
     repo: 'https://github.com/Annoyinghh/ai-tavern',
     technicalDetails: {

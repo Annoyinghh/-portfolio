@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { profile } from '../data/site.js';
+import { profile, getImageUrl } from '../data/site.js';
 
 export default function HeroEngraving() {
   return (
@@ -40,16 +40,6 @@ export default function HeroEngraving() {
               <a href="#works" className="btn-rect-primary">
                 VIEW SELECTED WORK
               </a>
-              {profile.contact.resumeUrl && (
-                <a
-                  href={profile.contact.resumeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-rect-outline"
-                >
-                  DOWNLOAD RÉSUMÉ
-                </a>
-              )}
             </motion.div>
           </div>
 
@@ -60,7 +50,7 @@ export default function HeroEngraving() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <img
-              src="/images/hero-system-engraving.png"
+              src={getImageUrl('/images/hero-system-engraving.jpg')}
               alt="System Architecture Blueprint Graphic"
               className="hero-engraving-img"
             />
