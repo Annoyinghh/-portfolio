@@ -1,613 +1,518 @@
 /* ============================================================
-   Zixuan Xue Portfolio — Hermes Cyber Holographic Control Center
-   Inspired by Hermes (Agent-Memory UI) Aesthetic
+   Zixuan Xue — Hermes Agent Style Editorial Portfolio
    ============================================================ */
 
 :root {
-  /* Hermes 深空黑客底色 (Obsidian Cyber) */
-  --bg-dark: #04070D;
-  --bg-surface: rgba(10, 15, 25, 0.75);
-  --bg-card: rgba(13, 20, 32, 0.85);
-  --bg-elevated: rgba(18, 28, 44, 0.95);
-  
-  --border-quiet: rgba(255, 255, 255, 0.08);
-  --border-amber: rgba(245, 158, 11, 0.35);
-  --border-cyan: rgba(56, 189, 248, 0.35);
-  --border-teal: rgba(45, 212, 191, 0.35);
-  --border-rose: rgba(244, 63, 94, 0.35);
-  --border-violet: rgba(168, 85, 247, 0.35);
+  /* Hermes 色板 (Hermes Palette) */
+  --c-black: #060708;
+  --c-blue: #285CFF;
+  --c-ivory: #F3F0E8;
+  --c-gray: #A7ABB5;
+  --c-white: #FFFFFF;
+  --c-dark-gray: #16181D;
 
-  --text-main: #F8FAFC;
-  --text-muted: #94A3B8;
-  --text-dim: #475569;
+  /* 字体系统 (Typography System) */
+  --font-serif-en: 'Bodoni Moda', 'Times New Roman', serif;
+  --font-serif-zh: 'Noto Serif SC', 'Songti SC', serif;
+  --font-sans: 'Noto Sans SC', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
 
-  /* Hermes 主题荧光配色 */
-  --cyan-glow: #38BDF8;
-  --teal-glow: #2DD4BF;
-  --amber-glow: #F59E0B;
-  --rose-glow: #F43F5E;
-  --violet-glow: #A855F7;
-  --green-online: #22C55E;
-
-  /* 字体系统 */
-  --font-mono: 'IBM Plex Mono', Consolas, Monaco, monospace;
-  --font-sans: 'Noto Sans SC', 'Manrope', -apple-system, sans-serif;
-
-  /* 尺寸 */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --sidebar-w: 240px;
-  --header-h: 64px;
-  --max-w: 1240px;
+  /* 尺寸限制 */
+  --max-w: 1280px;
+  --nav-h: 68px;
 }
 
-/* ---------- Reset & Grid Backdrop ---------- */
+/* ---------- Reset & Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 20px);
+  scroll-padding-top: calc(var(--nav-h) + 20px);
 }
 
 body {
   margin: 0;
-  background-color: var(--bg-dark);
-  color: var(--text-main);
+  background-color: var(--c-black);
+  color: var(--c-ivory);
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
-    radial-gradient(circle at 85% 40%, rgba(245, 158, 11, 0.05) 0%, transparent 50%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
 img { max-width: 100%; display: block; }
-a { color: var(--cyan-glow); text-decoration: none; transition: all 0.2s ease; }
-a:hover { color: #7dd3fc; text-shadow: 0 0 10px rgba(56, 189, 248, 0.4); }
-h1, h2, h3, h4 { margin: 0; font-family: var(--font-mono); font-weight: 700; letter-spacing: -0.02em; }
+a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; }
 p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 button { font: inherit; background: none; border: none; cursor: pointer; color: inherit; }
 
 :focus-visible {
-  outline: 2px solid var(--amber-glow);
+  outline: 2px solid var(--c-blue);
   outline-offset: 4px;
-  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--amber-glow);
-  color: #04070d;
+  background: var(--c-blue);
+  color: var(--c-white);
 }
 
 .wrap {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 36px;
 }
 
-/* ---------- Hermes Corner Bracket (角落机械括号 ⌜ ⌟) ---------- */
-.hermes-card {
-  position: relative;
-  background: var(--bg-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-quiet);
-  border-radius: var(--radius-md);
-  padding: 28px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hermes-card::before, .hermes-card::after {
-  content: '';
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-color: var(--amber-glow);
-  pointer-events: none;
-  opacity: 0.6;
-  transition: opacity 0.3s ease, border-color 0.3s ease;
-}
-
-.hermes-card::before {
-  top: -1px; left: -1px;
-  border-top: 2px solid var(--card-theme, var(--amber-glow));
-  border-left: 2px solid var(--card-theme, var(--amber-glow));
-  border-top-left-radius: 4px;
-}
-
-.hermes-card::after {
-  bottom: -1px; right: -1px;
-  border-bottom: 2px solid var(--card-theme, var(--amber-glow));
-  border-right: 2px solid var(--card-theme, var(--amber-glow));
-  border-bottom-right-radius: 4px;
-}
-
-.hermes-card:hover {
-  border-color: var(--card-theme, var(--cyan-glow));
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 20px var(--card-theme-glow, rgba(56, 189, 248, 0.15));
-}
-
-.hermes-card:hover::before, .hermes-card:hover::after {
-  opacity: 1;
-}
-
-/* ---------- Hermes Header Status Bar ---------- */
-.hermes-header {
+/* ---------- Hermes 平铺式顶栏 (EditorialNav) ---------- */
+.editorial-nav {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  height: var(--header-h);
-  background: rgba(4, 7, 13, 0.9);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-quiet);
+  height: var(--nav-h);
+  background: rgba(6, 7, 8, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.hermes-header-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 100%;
-}
-
-.hermes-brand {
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-main);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.hermes-logo-box {
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--amber-glow);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--amber-glow);
-  font-size: 13px;
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
-}
-
-.hermes-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.hermes-nav-item {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-muted);
-  transition: all 0.2s ease;
-}
-
-.hermes-nav-item:hover, .hermes-nav-item.active {
-  color: var(--cyan-glow);
-}
-
-.btn-hermes-resume {
-  padding: 6px 16px;
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid var(--amber-glow);
-  color: var(--amber-glow);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  border-radius: 4px;
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
-  transition: all 0.2s ease;
-}
-
-.btn-hermes-resume:hover {
-  background: var(--amber-glow);
-  color: #04070d;
-}
-
-/* ---------- HERO 区域 (Hermes Holographic Control Center) ---------- */
-.hermes-hero-stage {
-  padding-top: calc(var(--header-h) + 40px);
-  padding-bottom: 64px;
-}
-
-.hermes-telemetry-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 14px;
-  background: rgba(10, 15, 25, 0.8);
-  border: 1px solid var(--border-cyan);
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--cyan-glow);
-  margin-bottom: 24px;
-}
-
-.pulse-green {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green-online);
-  box-shadow: 0 0 10px var(--green-online);
-  animation: pulseGreen 2s infinite;
-}
-
-@keyframes pulseGreen {
-  0% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-.hermes-hero-title {
-  font-size: clamp(38px, 6vw, 68px);
-  line-height: 1.1;
-  color: var(--text-main);
-  margin-bottom: 20px;
-}
-
-.hermes-title-cyan {
-  color: var(--cyan-glow);
-}
-
-.hermes-title-amber {
-  color: var(--amber-glow);
-}
-
-.hermes-hero-sub {
-  font-size: 18px;
-  color: var(--text-muted);
-  max-width: 760px;
-  line-height: 1.65;
-  margin-bottom: 36px;
-}
-
-/* 核心 4 大节点导航格 (Hermes Node Grid) */
-.hermes-node-grid {
+.nav-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 36px;
-}
-
-.hermes-node-card {
-  background: rgba(10, 15, 25, 0.8);
-  border: 1px solid var(--border-quiet);
-  border-radius: var(--radius-sm);
-  padding: 18px;
-  cursor: pointer;
-  position: relative;
-  transition: all 0.25s ease;
-}
-
-.hermes-node-card:hover {
-  border-color: var(--node-color, var(--cyan-glow));
-  background: rgba(18, 28, 44, 0.9);
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
-}
-
-.node-code {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--node-color, var(--amber-glow));
-  margin-bottom: 6px;
-}
-
-.node-name {
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 4px;
-}
-
-.node-sub {
-  font-size: 12.5px;
-  color: var(--text-dim);
-  line-height: 1.45;
-}
-
-/* ---------- 理念 Banner (Hermes Philosophy) ---------- */
-.hermes-banner {
-  margin: 48px 0 80px;
-  padding: 32px;
-  background: rgba(13, 20, 32, 0.6);
-  border-left: 3px solid var(--amber-glow);
-  border-radius: 4px;
-}
-
-.hermes-banner-text {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  color: var(--text-main);
-  line-height: 1.6;
-}
-
-/* ---------- 四大项目发布章节 (Hermes Chapter) ---------- */
-.hermes-chapter-sec {
-  margin-bottom: 120px;
-  scroll-margin-top: calc(var(--header-h) + 24px);
-}
-
-.hermes-chapter-head {
-  display: flex;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
-.hermes-chapter-tag {
+  height: 100%;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--chapter-theme);
-  text-transform: uppercase;
   letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.hermes-chapter-title {
-  font-size: clamp(28px, 4.5vw, 44px);
-  color: var(--text-main);
-  margin-bottom: 8px;
+.nav-left { text-align: left; }
+.nav-center {
+  font-family: var(--font-serif-en);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: var(--c-ivory);
 }
 
-.hermes-chapter-headline {
-  font-family: var(--font-mono);
-  font-size: 17px;
-  color: var(--chapter-theme);
+.nav-right {
+  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
 }
 
-/* 占据 60%-70% 视觉面积的 Hermes 屏幕展框 */
-.hermes-screen-frame {
-  background: #030509;
-  border: 1px solid var(--border-quiet);
-  border-radius: var(--radius-md);
-  padding: 20px;
-  margin-bottom: 36px;
+.nav-btn-link {
+  color: var(--c-gray);
+  transition: color 0.2s ease;
+}
+
+.nav-btn-link:hover {
+  color: var(--c-blue);
+}
+
+/* ---------- HERO 区域 (HeroEngraving) ---------- */
+.editorial-hero-sec {
+  padding-top: calc(var(--nav-h) + 48px);
+  padding-bottom: 80px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
-  transition: border-color 0.3s ease;
 }
 
-.hermes-screen-frame:hover {
-  border-color: var(--chapter-theme);
-}
-
-.screen-top-telemetry {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.hero-sub-banner {
   font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-dim);
-  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--c-blue);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
 }
 
-.screen-main-img {
-  max-width: 100%;
-  max-height: 560px;
-  width: auto;
+.hero-layout-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-main-h1 {
+  font-family: var(--font-serif-zh);
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--c-ivory);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.hero-sub-desc {
+  font-size: 18px;
+  color: var(--c-gray);
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 580px;
+}
+
+.hero-btn-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-rect-primary {
+  padding: 16px 32px;
+  background: var(--c-blue);
+  color: var(--c-white);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-rect-primary:hover {
+  background: #4675FF;
+  transform: translateY(-2px);
+}
+
+.btn-rect-outline {
+  padding: 16px 32px;
+  background: transparent;
+  color: var(--c-ivory);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--c-gray);
+  border-radius: 0px;
+  transition: all 0.2s ease;
+}
+
+.btn-rect-outline:hover {
+  border-color: var(--c-blue);
+  color: var(--c-blue);
+}
+
+.hero-engraving-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-engraving-img {
+  width: 100%;
+  max-width: 520px;
   height: auto;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  transition: transform 0.5s ease;
+}
+
+.hero-engraving-wrap:hover .hero-engraving-img {
+  transform: scale(1.03);
+}
+
+/* ---------- 全宽黑色演示区 (ProductStage) ---------- */
+.product-stage-sec {
+  background: var(--c-black);
+  padding: 80px 0 100px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stage-tab-bar {
+  display: flex;
+  gap: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 40px;
+}
+
+.stage-tab-btn {
+  padding: 12px 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--c-gray);
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.stage-tab-btn.active, .stage-tab-btn:hover {
+  color: var(--c-blue);
+}
+
+.stage-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 2px;
+  background: var(--c-blue);
+}
+
+.stage-screen-box {
+  background: var(--c-dark-gray);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0px;
+  padding: 24px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  position: relative;
+}
+
+.stage-screen-img {
+  width: 100%;
+  max-height: 580px;
   object-fit: contain;
-  border-radius: 6px;
-  border: 1px solid var(--border-quiet);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   cursor: zoom-in;
-  transition: transform 0.3s ease;
 }
 
-.hermes-screen-frame:hover .screen-main-img {
-  transform: scale(1.015);
-}
-
-/* 章节下半部分：三项能力 + 职责 + 动作按钮 */
-.hermes-chapter-body {
+.stage-meta-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 48px;
   align-items: start;
 }
 
-.hermes-sec-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 16px;
-}
-
-.cap-item-row {
-  font-size: 15px;
-  color: var(--text-main);
-  margin-bottom: 14px;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.cap-bullet {
-  color: var(--chapter-theme);
-  font-family: var(--font-mono);
-  font-size: 13px;
-}
-
-.hermes-role-box {
-  padding: 20px;
-  background: rgba(10, 15, 25, 0.8);
-  border: 1px solid var(--border-quiet);
-  border-radius: var(--radius-sm);
-  margin-bottom: 24px;
-}
-
-.role-title-mono {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--chapter-theme);
+.stage-head-h2 {
+  font-family: var(--font-serif-zh);
+  font-size: 32px;
+  color: var(--c-ivory);
   margin-bottom: 8px;
 }
 
-.role-text {
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.65;
+.stage-head-sub {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--c-blue);
+  margin-bottom: 20px;
 }
 
-.btn-hermes-code {
-  padding: 10px 24px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-quiet);
-  color: var(--text-main);
+.stage-cap-item {
+  font-size: 15px;
+  color: var(--c-ivory);
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.stage-cap-item::before {
+  content: '■';
+  position: absolute;
+  left: 0;
+  font-size: 10px;
+  color: var(--c-blue);
+}
+
+.tech-details-box {
+  margin-top: 20px;
+  padding: 20px;
+  background: #0D0F12;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   font-family: var(--font-mono);
   font-size: 13px;
-  border-radius: 4px;
-  transition: all 0.2s ease;
+  color: var(--c-gray);
 }
 
-.btn-hermes-code:hover {
-  border-color: var(--chapter-theme);
-  color: var(--chapter-theme);
+/* ---------- 米白色杂志式项目版面 (ProjectEditorialGrid) ---------- */
+.editorial-ivory-sec {
+  background: var(--c-ivory);
+  color: var(--c-black);
+  padding: 120px 0;
 }
 
-.btn-hermes-toggle {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-dim);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.ivory-sec-head {
+  font-family: var(--font-serif-en);
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 64px;
+  border-bottom: 2px solid var(--c-black);
+  padding-bottom: 24px;
 }
 
-.btn-hermes-toggle:hover {
-  color: var(--text-main);
+.editorial-2x2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px 48px;
 }
 
-/* ---------- 其他项目索引 (Work Index) ---------- */
-.hermes-index-sec {
-  margin-bottom: 100px;
-  padding-top: 60px;
-  border-top: 1px solid var(--border-quiet);
-}
-
-.index-grid-hermes {
+.editorial-grid-item {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
-.index-row-hermes {
+.editorial-item-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--c-blue);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.editorial-item-title {
+  font-family: var(--font-serif-en);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--c-black);
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+/* 电蓝双色网点海报效果 */
+.halftone-poster-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--c-black);
+  overflow: hidden;
+  margin-bottom: 20px;
+  position: relative;
+  cursor: pointer;
+}
+
+.halftone-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.4) grayscale(1) sepia(1) hue-rotate(185deg) saturate(4);
+  opacity: 0.85;
+  transition: all 0.4s ease;
+}
+
+.halftone-poster-wrap:hover .halftone-poster-img {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.editorial-item-desc {
+  font-size: 15px;
+  color: #2D3139;
+  line-height: 1.65;
+  margin-bottom: 16px;
+  max-width: 540px;
+}
+
+.editorial-item-link {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c-blue);
+  letter-spacing: 0.05em;
+}
+
+.editorial-item-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 其他项目索引 (WorkIndex) ---------- */
+.editorial-index-sec {
+  background: var(--c-black);
+  padding: 100px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.index-row-editorial {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-quiet);
-  border-radius: var(--radius-sm);
-  transition: all 0.2s ease;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: padding-left 0.2s ease;
 }
 
-.index-row-hermes:hover {
-  border-color: var(--cyan-glow);
-  background: var(--bg-card);
-  transform: translateX(4px);
+.index-row-editorial:hover {
+  padding-left: 12px;
 }
 
-/* ---------- 关于/能力概览/联系 (Hermes Telemetry Console) ---------- */
-.hermes-footer-sec {
-  padding: 80px 0 100px;
-  border-top: 1px solid var(--border-quiet);
+.index-row-name {
+  font-family: var(--font-serif-en);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--c-ivory);
 }
 
-.hermes-overview-box {
-  padding: 32px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-cyan);
-  border-radius: var(--radius-md);
-  margin-bottom: 64px;
-}
-
-.footer-action-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-/* ---------- 全屏图片 Modal Lightbox ---------- */
-.image-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(2, 4, 8, 0.95);
-  backdrop-filter: blur(20px);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-
-.image-modal-content {
-  position: relative;
-  max-width: 92vw;
-  max-height: 92vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.image-modal-close {
-  position: absolute;
-  top: -48px;
-  right: 0;
-  color: var(--text-main);
-  font-size: 24px;
-  padding: 8px;
-  line-height: 1;
-}
-
-.image-modal-img {
-  max-width: 100%;
-  max-height: 84vh;
-  object-fit: contain;
-  border-radius: 8px;
-  border: 1px solid var(--border-quiet);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
-}
-
-.image-modal-caption {
-  margin-top: 14px;
+.index-row-cat {
   font-family: var(--font-mono);
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--c-gray);
+}
+
+/* ---------- 底部巨型裁切文字 (ClosingStatement) ---------- */
+.editorial-closing-sec {
+  background: var(--c-blue);
+  color: var(--c-white);
+  padding: 100px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-giant-text {
+  font-family: var(--font-serif-en);
+  font-size: clamp(80px, 16vw, 220px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.18);
+  user-select: none;
+  margin-bottom: 40px;
+}
+
+.closing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.closing-head-h2 {
+  font-family: var(--font-serif-zh);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.btn-closing-contact {
+  display: inline-block;
+  padding: 16px 36px;
+  background: var(--c-black);
+  color: var(--c-white);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-top: 20px;
 }
 
 /* ---------- 响应式断点 ---------- */
 @media (max-width: 960px) {
-  .hermes-node-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .hero-layout-grid {
+    grid-template-columns: 1fr;
   }
-  .hermes-chapter-body {
+  .stage-meta-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .editorial-2x2-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .closing-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .hermes-node-grid {
-    grid-template-columns: 1fr;
-  }
-  .hermes-nav-links { display: none; }
+  .nav-center { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

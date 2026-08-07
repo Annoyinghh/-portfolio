@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { products } from './data/site.js';
-import Nav from './components/Nav.jsx';
-import Hero from './components/Hero.jsx';
-import ProjectChapter from './components/ProjectChapter.jsx';
+import EditorialNav from './components/EditorialNav.jsx';
+import HeroEngraving from './components/HeroEngraving.jsx';
+import ProductStage from './components/ProductStage.jsx';
+import ProjectEditorialGrid from './components/ProjectEditorialGrid.jsx';
 import WorkIndex from './components/WorkIndex.jsx';
-import AboutContact from './components/AboutContact.jsx';
+import ClosingStatement from './components/ClosingStatement.jsx';
 import ImageModal from './components/ImageModal.jsx';
 
 export default function App() {
@@ -16,30 +16,25 @@ export default function App() {
 
   return (
     <>
-      <Nav />
+      <EditorialNav />
       <main>
-        <Hero />
+        {/* 首屏：标题 + 原创四手工程师雕版插画 */}
+        <HeroEngraving />
 
-        {/* 四款核心产品发布章节 */}
-        <section id="works" className="wrap" style={{ paddingTop: '40px' }}>
-          {products.map((item, idx) => (
-            <ProjectChapter
-              key={item.id}
-              product={item}
-              index={idx}
-              onOpenImage={handleOpenImage}
-            />
-          ))}
-        </section>
+        {/* 全宽黑色产品演示区 */}
+        <ProductStage onOpenImage={handleOpenImage} />
 
-        {/* 其他项目一行式索引 */}
+        {/* 米白色杂志式 2x2 项目网格 */}
+        <ProjectEditorialGrid onOpenImage={handleOpenImage} />
+
+        {/* 开源工程索引 */}
         <WorkIndex />
 
-        {/* 能力概览与关于 / 联系 / 简历 */}
-        <AboutContact />
+        {/* 页尾电蓝巨型裁切文字与联系 */}
+        <ClosingStatement />
       </main>
 
-      {/* 全屏放大 Modal Lightbox */}
+      {/* 高清放大 Modal */}
       {activeModalImg && (
         <ImageModal
           src={activeModalImg.src}

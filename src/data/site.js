@@ -1,13 +1,13 @@
 // ============================================================
-// Zixuan Xue — 科技产品发布作品集数据 (Cinematic Product Showcase)
+// Zixuan Xue — Hermes Agent 风格编辑出版物作品集数据
 // ============================================================
 
 export const profile = {
-  name: 'Zixuan Xue',
-  handle: 'Annoyinghh',
-  heroTitle: '让复杂系统，',
-  heroTitleHighlight: '真正运行起来。',
-  heroSubtitle: 'Zixuan Xue 独立构建 AI 基础设施、跨端应用、视觉识别与交互产品。',
+  name: 'ZIXUAN XUE',
+  handle: 'ANNOYINGHH',
+  heroTitle: '让系统，',
+  heroTitleLine2: '真正运行。',
+  heroSubtitle: 'AI infrastructure, full-stack products, computer vision and automation.',
   philosophy: '好的工程不仅在于代码行数，更在于系统能否在真实的终端、网络与硬件中稳定运转、解决实际问题。',
   education: {
     school: '广东外语外贸大学南国商学院',
@@ -21,53 +21,46 @@ export const profile = {
   },
 };
 
-export const products = [
+export const featuredProjects = [
   {
-    id: 'netops',
+    id: 'control',
+    domain: 'CONTROL / 01',
     name: 'NetOps Repair',
-    headline: '把 Windows 运维，装进一部手机。',
-    themeColor: '#3A7BFF',
-    summary:
-      '跨端智能运维助手：整合 React Native 移动端与 C# / C++ 系统底层 Native Agent，实现手机上对 Windows 主机的远程检测、故障自愈与命令行敏捷运维。',
-    role: '独立完成全栈架构：从 React Native 移动端 UI 交互设计，到 C# / C++ Windows Agent 进程监听、SFC / DISM 命令行挂载及底层通信逻辑。',
-    media: {
-      type: 'phone',
-      src: '/images/netops.png',
-      alt: 'NetOps Repair 手机端真机运行界面',
-    },
+    englishTitle: 'NETOPS REPAIR',
+    headline: '把 Windows 运维与系统自愈装进手机。',
+    shortDescription: '跨端智能运维系统：整合 React Native 移动端与 C#/C++ 底层 Agent，在手机上远程检测 Windows 主机、自动挂载 SFC/DISM 自愈脚本并实现敏捷命令行运维。',
     capabilities: [
       '手机端一键挂载 SFC / DISM 自愈脚本，解耦复杂命令行操作',
       'USB / Wi-Fi 协议双通道穿透，实现亚秒级长连接心跳与监控',
       '实时系统资源调配、进程管控与远程 CLI 命令即时响应',
     ],
+    image: '/images/netops.png',
+    theme: '#285CFF',
+    repo: 'https://github.com/Annoyinghh/NetOps-Repair-App',
     technicalDetails: {
-      architecture: 'React Native (Client) ➔ USB / Wi-Fi Protocol Gateway ➔ C# / C++ Native Agent (Windows Service)',
+      architecture: 'React Native (Client) ➔ USB/Wi-Fi Protocol Gateway ➔ C#/C++ Native Agent (Windows Service)',
       engineeringDecisions: [
-        '弃用重量级 Electron 方案，改用 C# / C++ 编写原生 Service Agent，后台常驻内存占用降低至 15MB 以下。',
+        '弃用 Electron 方案，改用 C#/C++ 原生 Service Agent，内存占用降低至 15MB 以下。',
         '传输层引入双向二进制握手协议，保障在网络抖动时 50ms 内快速完成断线重连。',
         '移动端构建指令队列缓存，即使主机离线，指令也可在上线瞬间有序重发。',
       ],
     },
-    repo: 'https://github.com/Annoyinghh/NetOps-Repair-App',
   },
   {
-    id: 'agent-memory',
+    id: 'memory',
+    domain: 'MEMORY / 02',
     name: 'Agent Memory',
-    headline: '让 Agent 记住，也能准确找回。',
-    themeColor: '#8B6CFF',
-    summary:
-      '为 AI Agent 提供持久化记忆与知识图谱的混合检索基础设施。解决大模型长文本遗漏与记忆缺乏连续性的工程痛点。',
-    role: '设计并实现混合检索架构（Dense Vector + FTS5 Sparse Full-Text），集成 Anthropic MCP 协议与自动化实体关系图谱提取。',
-    media: {
-      type: 'desktop',
-      src: '/images/agent_memory_real.png',
-      alt: 'Agent Memory 仪表盘控制台',
-    },
+    englishTitle: 'AGENT MEMORY',
+    headline: '让 Agent 记住上下文，也能准确找回。',
+    shortDescription: '为 AI Agent 提供持久化记忆与知识图谱的混合检索基础设施。解决大模型长文本遗漏与记忆缺乏连续性的工程痛点。',
     capabilities: [
       'Dense Vector 语义向量与 SQLite FTS5 全文关键词双路混合检索 (Hybrid Search)',
       '原生支持 Anthropic MCP (Model Context Protocol) 协议与 RESTful API',
       '自动化提取实体与跨会话关系知识图谱，提升复杂长文本归因准确率',
     ],
+    image: '/images/agent_memory_real.png',
+    theme: '#285CFF',
+    repo: 'https://github.com/Annoyinghh/Agent-Memory',
     technicalDetails: {
       architecture: 'LLM Query ➔ MCP Protocol Gateway ➔ Hybrid Reranker (Dense + FTS5) ➔ ChromaDB & Graph SQLite',
       engineeringDecisions: [
@@ -76,26 +69,22 @@ export const products = [
         '支持全量与增量快照恢复机制，保证在 Agent 崩溃重启后 100ms 内恢复记忆镜像。',
       ],
     },
-    repo: 'https://github.com/Annoyinghh/Agent-Memory',
   },
   {
-    id: 'yolo',
+    id: 'vision',
+    domain: 'VISION / 03',
     name: 'YOLOv11 Plate Recognition',
-    headline: '复杂道路条件下，也看清每一块车牌。',
-    themeColor: '#FFB547',
-    summary:
-      '高召回率实时车牌检测与字符识别系统。在夜间、倾斜与反光等真实复杂道路场景下实现精准追踪与 OCR 提取。',
-    role: '毕业设计独立研发：数据集标注微调、PyTorch 模型训练、OpenCV 视频流实时抓帧以及 TensorRT 边缘端部署。',
-    media: {
-      type: 'split',
-      src: '/images/yolo.png',
-      alt: 'YOLOv11 车牌检测与 OCR 输出',
-    },
+    englishTitle: 'PLATE RECOGNITION',
+    headline: '从视频流中定位、识别并归档车牌。',
+    shortDescription: '高召回率实时车牌检测与字符识别系统。在夜间、倾斜与反光等真实复杂道路场景下实现精准追踪与 OCR 提取。',
     capabilities: [
       'YOLOv11 目标检测模型微调与特征切片定位',
       'OpenCV 实时视频抓帧与多目标轨迹追踪自动裁切',
       '多算法组合校验与识别结果结构化数据导出',
     ],
+    image: '/images/yolo.png',
+    theme: '#285CFF',
+    repo: 'https://github.com/Annoyinghh/yolov11_car_plate_recognition',
     technicalDetails: {
       architecture: 'Video Feed (OpenCV) ➔ YOLOv11 Detector ➔ License Plate Crop ➔ OCR Slice Engine ➔ Structural Output',
       engineeringDecisions: [
@@ -104,26 +93,22 @@ export const products = [
         '构建目标追踪 ID 状态机，避免前后帧车牌重复识别与抖动问题。',
       ],
     },
-    repo: 'https://github.com/Annoyinghh/yolov11_car_plate_recognition',
   },
   {
-    id: 'ai-tavern',
+    id: 'story',
+    domain: 'STORY / 04',
     name: 'AI Tavern',
-    headline: '把聊天界面，变成一座会回应的舞台。',
-    themeColor: '#EE6B8F',
-    summary:
-      '基于 Next.js 16 与 Galgame 架构的沉浸式 AI 角色对话与剧情流式演绎引擎。把平淡的文字 Chat 转换为包含立绘、音效与打字机效果的舞台。',
-    role: '全栈独立研发：GalgameStage 动态舞台组件、角色人设状态机、背景打字机逻辑与大模型 SSE 流式接口接入。',
-    media: {
-      type: 'cinema',
-      src: '/images/aitavern_real.png',
-      alt: 'AI Tavern 视觉小说界面',
-    },
+    englishTitle: 'AI TAVERN',
+    headline: '把模型对话变成可演出的互动舞台。',
+    shortDescription: '基于 Next.js 16 与 Galgame 架构的沉浸式 AI 角色对话与剧情流式演绎引擎。把平淡的文字 Chat 转换为包含立绘、音效与打字机效果的舞台。',
     capabilities: [
       'Galgame 风格渲染引擎（角色立绘切换、文本框打字机效果与环境音效联动）',
       '基于 Server-Sent Events (SSE) 的低延时流式打字与表情动作同步',
       '角色人设卡片解析与长对话上下文记忆调度',
     ],
+    image: '/images/aitavern_real.png',
+    theme: '#285CFF',
+    repo: 'https://github.com/Annoyinghh/ai-tavern',
     technicalDetails: {
       architecture: 'User Input ➔ SSE Stream Parser ➔ Typewriter Buffer ➔ GalgameStage View (Sprite + Sound)',
       engineeringDecisions: [
@@ -132,11 +117,10 @@ export const products = [
         '支持剧情分支节点树存储与会话全状态快照保存。',
       ],
     },
-    repo: 'https://github.com/Annoyinghh/ai-tavern',
   },
 ];
 
-export const otherProjects = [
+export const archiveProjects = [
   { name: 'AI Video Generator', category: 'AI 工具', repo: 'https://github.com/Annoyinghh/ai-video-generator' },
   { name: 'Discord Agent', category: 'AI Agent', repo: 'https://github.com/Annoyinghh/DiscordAgent' },
   { name: 'Personal Blog', category: '全栈 Web', repo: 'https://github.com/Annoyinghh/Personal_bolg' },
@@ -147,5 +131,3 @@ export const otherProjects = [
   { name: 'Electronic File Cabinet', category: '桌面工具', repo: 'https://github.com/Annoyinghh/electronic-file-cabinet' },
   { name: 'USB Folder Sync', category: '系统工具', repo: 'https://github.com/Annoyinghh/usb-folder-sync' },
 ];
-
-export const coreOverview = '专注于用系统思维将复杂工程落地为可信产品：擅长全栈架构、AI Agent 基础设施、实时图像推理与跨端轻量化开发。';
