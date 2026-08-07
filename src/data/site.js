@@ -11,8 +11,8 @@ export const profile = {
   philosophy: '好的工程不仅在于代码行数，更在于系统能否在真实的终端、网络与硬件中稳定运转、解决实际问题。',
   education: {
     school: '广东外语外贸大学南国商学院',
-    major: '软件工程 (Software Engineering)',
-    period: '2023 — 2027',
+    major: '计算机科学与技术 (Computer Science & Technology)',
+    period: '',
   },
   contact: {
     email: 'xuezx_0830@163.com',

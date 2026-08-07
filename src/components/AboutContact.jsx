@@ -20,7 +20,7 @@ export default function AboutContact() {
           <div>
             <h2 className="contact-head-h2"> Let's build reliable systems together.</h2>
             <p style={{ fontSize: '16px', color: 'var(--text-muted)', marginBottom: '32px' }}>
-              {profile.education.school} · {profile.education.major} ({profile.education.period})
+              {profile.education.school} · {profile.education.major}{profile.education.period ? ` (${profile.education.period})` : ''}
             </p>
             <div className="contact-action-row">
               <a href={`mailto:${profile.contact.email}`} className="btn-contact-main">
