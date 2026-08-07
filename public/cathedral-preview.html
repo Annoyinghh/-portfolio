@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Machine Cathedral Preview</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #000; color: #f5f7fa; font-family: Arial, sans-serif; }
+      .hero { position: relative; height: 100vh; overflow: hidden; background: #000; }
+      .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+      .copy { position: absolute; z-index: 2; top: 50%; left: 7vw; width: 38vw; transform: translateY(-50%); }
+      .copy small { color: #6b8fff; font: 600 12px/1.4 monospace; letter-spacing: .18em; }
+      .copy h1 { margin: 22px 0; font: 700 clamp(54px, 7vw, 110px)/.92 Georgia, serif; }
+      .copy p { max-width: 440px; color: #a7abb5; font-size: 18px; }
+      @media (max-width: 600px) {
+        .hero img { object-position: 72% center; }
+        .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #000 0 14%, transparent 48%, #000 100%); }
+        .copy { top: 13%; left: 24px; width: calc(100% - 48px); transform: none; }
+        .copy h1 { margin: 14px 0; font-size: 48px; }
+        .copy p { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <img src="/images/hero-machine-cathedral-v1.webp" alt="Machine Cathedral" />
+      <div class="copy">
+        <small>ZIXUAN XUE · SELECTED SYSTEMS</small>
+        <h1>让系统，<br />真正运行。</h1>
+        <p>AI infrastructure, full-stack products, computer vision and automation.</p>
+      </div>
+    </section>
+  </body>
+</html>
