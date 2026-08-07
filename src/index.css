@@ -228,12 +228,25 @@ button { font: inherit; background: none; border: none; cursor: pointer; color: 
 
 .stage-tab-bar {
   display: flex;
-  gap: 32px;
+  gap: 28px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   margin-bottom: 40px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 2px;
+}
+
+.stage-tab-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .stage-tab-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 12px 0;
   font-family: var(--font-mono);
   font-size: 13px;
