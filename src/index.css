@@ -476,7 +476,7 @@ button { font: inherit; background: none; border: none; cursor: pointer; color: 
 
 /* ---------- 底部巨型裁切文字 (ClosingStatement) ---------- */
 .editorial-closing-sec {
-  background: var(--c-blue);
+  background: #4D7DFF;
   color: var(--c-white);
   padding: 100px 0 60px;
   position: relative;
