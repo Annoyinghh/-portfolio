@@ -61,7 +61,7 @@ export default function HeroEngraving() {
           >
             <img
               src="/images/hero-system-engraving.png"
-              alt="Allegorical Software Engineer Illustration"
+              alt="System Architecture Blueprint Graphic"
               className="hero-engraving-img"
             />
           </motion.div>
