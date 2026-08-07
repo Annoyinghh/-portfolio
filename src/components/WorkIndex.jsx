@@ -22,7 +22,7 @@ export default function WorkIndex() {
                 href={item.repo}
                 target="_blank"
                 rel="noreferrer"
-                style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--c-blue)', fontWeight: '700' }}
+                style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--c-blue)', fontWeight: '700', textAlign: 'right' }}
               >
                 VIEW CODE ↗
               </a>

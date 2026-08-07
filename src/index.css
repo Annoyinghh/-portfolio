@@ -434,9 +434,10 @@ button { font: inherit; background: none; border: none; cursor: pointer; color: 
 }
 
 .index-row-editorial {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(260px, 1.8fr) minmax(180px, 1.2fr) auto;
   align-items: center;
-  justify-content: space-between;
+  gap: 24px;
   padding: 20px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: padding-left 0.2s ease;
@@ -457,6 +458,7 @@ button { font: inherit; background: none; border: none; cursor: pointer; color: 
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--c-gray);
+  text-align: left;
 }
 
 /* ---------- 底部巨型裁切文字 (ClosingStatement) ---------- */
