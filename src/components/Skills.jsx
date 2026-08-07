@@ -1,32 +1,32 @@
-import { skills } from '../data/site.js';
-import Reveal from './Reveal.jsx';
+import { competencyMatrix } from '../data/site.js';
 
 export default function Skills() {
   return (
-    <section id="skills">
+    <section id="matrix" className="matrix-sec">
       <div className="wrap">
-        <Reveal className="section-head">
-          <p className="sec-label"># skills</p>
-          <h2 className="sec-title">The toolbelt</h2>
+        <div className="section-head">
+          <div className="sec-eyebrow"># competency_matrix</div>
+          <h2 className="sec-title">4维能力矩阵 (Competency Matrix)</h2>
           <p className="sec-desc">
-            Picked up across real projects — not a wishlist. Organized by where they get used.
+            拒绝泛泛而谈的技能标签墙 —— 将技术栈划分为 4 个核心研发领域，并关联实际工程案例。
           </p>
-        </Reveal>
+        </div>
 
-        <div className="skills-list">
-          {skills.map((g, i) => (
-            <Reveal key={g.category} className="skill-group">
-              <div className="skill-cat">
-                {String(i + 1).padStart(2, '0')} — {g.category}
-              </div>
-              <div className="skill-items">
-                {g.items.map((s) => (
-                  <span key={s} className="skill-tag">
-                    {s}
+        <div className="matrix-grid-2x2">
+          {competencyMatrix.map((item) => (
+            <div key={item.domain} className="matrix-card-bento">
+              <h3 className="matrix-domain-title">⚙ {item.domain}</h3>
+              <div style={{ marginBottom: '16px' }}>
+                {item.skills.map((skill) => (
+                  <span key={skill} className="skill-tag-badge">
+                    {skill}
                   </span>
                 ))}
               </div>
-            </Reveal>
+              <div className="matrix-rel">
+                关联工程案例: {item.relatedProjects.join(' · ')}
+              </div>
+            </div>
           ))}
         </div>
       </div>

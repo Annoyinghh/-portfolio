@@ -1,164 +1,151 @@
 // ============================================================
-// 个人作品集 — 站点数据（所有可编辑内容集中在这里）
-// 搜索 "TODO" 找到需要你自己补充/修改的占位内容
+// Zixuan Xue — 科技产品发布作品集数据 (Cinematic Product Showcase)
 // ============================================================
 
 export const profile = {
   name: 'Zixuan Xue',
   handle: 'Annoyinghh',
-  role: 'Computer Science Student',
-  tagline: 'I like taking systems apart to see the logic under the hood.',
-  // TODO: 替换成你的头像（或用 GitHub 头像，保留即可）
-  avatar: 'https://avatars.githubusercontent.com/u/103738421?v=4',
-  bio: [
-    "I'm a Computer Science student who loves exploring the logic under the hood — how things actually work, not just how they appear.",
-    'I build full-stack applications, AI agents and automation tools across the stack, from Spring Boot backends to React Native apps and RAG-powered AI systems.',
-    'Currently studying at Guangdong University of Foreign Studies South China Business College, based in China.',
-  ],
+  heroTitle: '让复杂系统，',
+  heroTitleHighlight: '真正运行起来。',
+  heroSubtitle: 'Zixuan Xue 独立构建 AI 基础设施、跨端应用、视觉识别与交互产品。',
+  philosophy: '好的工程不仅在于代码行数，更在于系统能否在真实的终端、网络与硬件中稳定运转、解决实际问题。',
+  education: {
+    school: '安徽大学 (Anhui University)',
+    major: '软件工程 (Software Engineering)',
+    period: '2023 — 2027',
+  },
+  contact: {
+    email: 'xuezx_0830@163.com',
+    github: 'https://github.com/Annoyinghh',
+    resumeUrl: '/resume.pdf',
+  },
 };
 
-export const contact = {
-  email: '1875512848@qq.com', // TODO: 确认/更换邮箱
-  location: 'China',
-  links: [
-    { label: 'GitHub', href: 'https://github.com/Annoyinghh' },
-    { label: 'Email', href: 'mailto:1875512848@qq.com' },
-  ],
-  // TODO: 如果有其他社交账号（LinkedIn / X / 知乎等），在下面追加
-  // { label: 'LinkedIn', href: 'https://linkedin.com/in/your-id' },
-};
-
-export const projects = [
+export const products = [
   {
+    id: 'netops',
     name: 'NetOps Repair',
-    repo: 'NetOps-Repair-App',
-    url: 'https://github.com/Annoyinghh/NetOps-Repair-App',
-    private: false,
-    language: 'JavaScript',
-    stars: 1,
+    headline: '把 Windows 运维，装进一部手机。',
+    themeColor: '#3A7BFF',
     summary:
-      '智能运维助手：手机控制 Windows 主机自检、网络修复与系统运维。支持资产巡检、硬件监控、一键自愈（SFC/DISM）、进程服务管理与 CSV 健康报告。',
-    stack: ['React Native', 'Expo', 'Node.js', 'WebSocket', 'Docker'],
+      '跨端智能运维助手：整合 React Native 移动端与 C# / C++ 系统底层 Native Agent，实现手机上对 Windows 主机的远程检测、故障自愈与命令行敏捷运维。',
+    role: '独立完成全栈架构：从 React Native 移动端 UI 交互设计，到 C# / C++ Windows Agent 进程监听、SFC / DISM 命令行挂载及底层通信逻辑。',
+    media: {
+      type: 'phone',
+      src: '/images/netops.png',
+      alt: 'NetOps Repair 手机端真机运行界面',
+    },
+    capabilities: [
+      '手机端一键挂载 SFC / DISM 自愈脚本，解耦复杂命令行操作',
+      'USB / Wi-Fi 协议双通道穿透，实现亚秒级长连接心跳与监控',
+      '实时系统资源调配、进程管控与远程 CLI 命令即时响应',
+    ],
+    technicalDetails: {
+      architecture: 'React Native (Client) ➔ USB / Wi-Fi Protocol Gateway ➔ C# / C++ Native Agent (Windows Service)',
+      engineeringDecisions: [
+        '弃用重量级 Electron 方案，改用 C# / C++ 编写原生 Service Agent，后台常驻内存占用降低至 15MB 以下。',
+        '传输层引入双向二进制握手协议，保障在网络抖动时 50ms 内快速完成断线重连。',
+        '移动端构建指令队列缓存，即使主机离线，指令也可在上线瞬间有序重发。',
+      ],
+    },
+    repo: 'https://github.com/Annoyinghh/NetOps-Repair-App',
   },
   {
+    id: 'agent-memory',
     name: 'Agent Memory',
-    repo: 'Agent-Memory',
-    url: 'https://github.com/Annoyinghh/Agent-Memory',
-    private: false,
-    language: 'Python',
-    stars: 2,
+    headline: '让 Agent 记住，也能准确找回。',
+    themeColor: '#8B6CFF',
     summary:
-      '为 AI Agent 提供持久化记忆的混合检索系统：语义向量 + 关键词精确匹配，通过 REST API 与 MCP 协议接入任意 AI 工具，含知识图谱、备份恢复与增量同步。',
-    stack: ['FastAPI', 'ChromaDB', 'SQLite FTS5', 'MCP', 'Next.js'],
+      '为 AI Agent 提供持久化记忆与知识图谱的混合检索基础设施。解决大模型长文本遗漏与记忆缺乏连续性的工程痛点。',
+    role: '设计并实现混合检索架构（Dense Vector + FTS5 Sparse Full-Text），集成 Anthropic MCP 协议与自动化实体关系图谱提取。',
+    media: {
+      type: 'desktop',
+      src: '/images/agent_memory_real.png',
+      alt: 'Agent Memory 仪表盘控制台',
+    },
+    capabilities: [
+      'Dense Vector 语义向量与 SQLite FTS5 全文关键词双路混合检索 (Hybrid Search)',
+      '原生支持 Anthropic MCP (Model Context Protocol) 协议与 RESTful API',
+      '自动化提取实体与跨会话关系知识图谱，提升复杂长文本归因准确率',
+    ],
+    technicalDetails: {
+      architecture: 'LLM Query ➔ MCP Protocol Gateway ➔ Hybrid Reranker (Dense + FTS5) ➔ ChromaDB & Graph SQLite',
+      engineeringDecisions: [
+        '自研 Rerank 重排序双路匹配计算，兼顾语义相关性与精准专有名词搜索。',
+        '基于 SQLite 封装轻量化知识图谱节点，避免在轻量部署中引入复杂图数据库。',
+        '支持全量与增量快照恢复机制，保证在 Agent 崩溃重启后 100ms 内恢复记忆镜像。',
+      ],
+    },
+    repo: 'https://github.com/Annoyinghh/Agent-Memory',
   },
   {
-    name: 'Personal Blog',
-    repo: 'Personal_bolg',
-    url: 'https://github.com/Annoyinghh/Personal_bolg',
-    private: false,
-    language: 'Vue',
+    id: 'yolo',
+    name: 'YOLOv11 Plate Recognition',
+    headline: '复杂道路条件下，也看清每一块车牌。',
+    themeColor: '#FFB547',
     summary:
-      '全栈个人博客平台：前后端分离，集成文章管理、JWT 认证、嵌套评论，并实现人脸识别登录的创新特性。',
-    stack: ['Vue 3', 'Spring Boot', 'MySQL', 'JWT', 'face_recognition'],
+      '高召回率实时车牌检测与字符识别系统。在夜间、倾斜与反光等真实复杂道路场景下实现精准追踪与 OCR 提取。',
+    role: '毕业设计独立研发：数据集标注微调、PyTorch 模型训练、OpenCV 视频流实时抓帧以及 TensorRT 边缘端部署。',
+    media: {
+      type: 'split',
+      src: '/images/yolo.png',
+      alt: 'YOLOv11 车牌检测与 OCR 输出',
+    },
+    capabilities: [
+      'YOLOv11 目标检测模型微调与特征切片定位',
+      'OpenCV 实时视频抓帧与多目标轨迹追踪自动裁切',
+      '多算法组合校验与识别结果结构化数据导出',
+    ],
+    technicalDetails: {
+      architecture: 'Video Feed (OpenCV) ➔ YOLOv11 Detector ➔ License Plate Crop ➔ OCR Slice Engine ➔ Structural Output',
+      engineeringDecisions: [
+        '针对光照不均与倾斜场景增加数据增强 Pipeline，提升特殊角度召回率。',
+        '使用 TensorRT 对 PyTorch 模型进行 FP16 量化导出，大幅优化边缘设备推理开销。',
+        '构建目标追踪 ID 状态机，避免前后帧车牌重复识别与抖动问题。',
+      ],
+    },
+    repo: 'https://github.com/Annoyinghh/yolov11_car_plate_recognition',
   },
   {
-    name: 'ReviewApp',
-    repo: 'ReviewApp',
-    url: 'https://github.com/Annoyinghh/ReviewApp',
-    private: true,
-    language: 'JavaScript',
+    id: 'ai-tavern',
+    name: 'AI Tavern',
+    headline: '把聊天界面，变成一座会回应的舞台。',
+    themeColor: '#EE6B8F',
     summary:
-      '面向行测与申论的 AI 备考教练：OCR 录入、今日计划、间隔重复复习、错题诊断、周报月报，DeepSeek 驱动的手机优先 PWA。',
-    stack: ['Next.js', 'Prisma', 'DeepSeek', 'PWA'],
-  },
-  {
-    name: 'Chilema',
-    repo: 'chilema',
-    url: 'https://github.com/Annoyinghh/chilema',
-    private: true,
-    language: 'Java',
-    summary:
-      '“今天吃什么”随机推荐系统：Spring Boot 3.2 + Java 17，接入百度地图 POI，支持 JWT 认证、Redis Token 存储与 Swagger 文档。',
-    stack: ['Spring Boot', 'Java 17', 'MySQL', 'Redis', 'MyBatis-Plus'],
-  },
-  {
-    name: 'Wjx Survey',
-    repo: 'wjx_survey',
-    url: 'https://github.com/Annoyinghh/wjx_survey',
-    private: false,
-    language: 'Python',
-    summary:
-      '问卷星自动填写平台：Flask + AI 智能填写 + 权重配置，含用户体系、积分系统、管理员后台与填写记录追踪。',
-    stack: ['Flask', 'AI 填写', 'PostgreSQL', 'Gunicorn'],
-  },
-  {
-    name: 'Discord Agent',
-    repo: 'DiscordAgent',
-    url: 'https://github.com/Annoyinghh/DiscordAgent',
-    private: false,
-    language: 'Python',
-    summary:
-      'Discord 对话分析 Agent：LangChain ReAct 架构，自动切分会话、识别有效业务咨询、计算响应时间指标，支持 Ollama/LM Studio 本地模型。',
-    stack: ['LangChain', 'ReAct', 'pandas', 'Ollama'],
-  },
-  {
-    name: 'AI Customer Service',
-    repo: 'Ai_agent',
-    url: 'https://github.com/Annoyinghh/Ai_agent',
-    private: false,
-    language: 'Python',
-    summary:
-      '扫地机器人智能客服系统：RAG 检索问答 + 多工具集成的 ReAct Agent，带中间件监控、流式输出与 Streamlit 界面。',
-    stack: ['LangChain', 'RAG', 'ChromaDB', 'Streamlit'],
-  },
-  {
-    name: 'Smart Schedule',
-    repo: 'schedule',
-    url: 'https://github.com/Annoyinghh/schedule',
-    demo: 'https://annoyinghh.github.io/schedule/',
-    private: false,
-    language: 'HTML',
-    summary:
-      '智能日程管理系统：月历视图、里程碑倒计时、打卡时间轴，支持微信 + 邮件双通道智能提醒与云端同步。',
-    stack: ['HTML/CSS/JS', 'Node.js', 'Server酱', 'Nginx'],
+      '基于 Next.js 16 与 Galgame 架构的沉浸式 AI 角色对话与剧情流式演绎引擎。把平淡的文字 Chat 转换为包含立绘、音效与打字机效果的舞台。',
+    role: '全栈独立研发：GalgameStage 动态舞台组件、角色人设状态机、背景打字机逻辑与大模型 SSE 流式接口接入。',
+    media: {
+      type: 'cinema',
+      src: '/images/aitavern_real.png',
+      alt: 'AI Tavern 视觉小说界面',
+    },
+    capabilities: [
+      'Galgame 风格渲染引擎（角色立绘切换、文本框打字机效果与环境音效联动）',
+      '基于 Server-Sent Events (SSE) 的低延时流式打字与表情动作同步',
+      '角色人设卡片解析与长对话上下文记忆调度',
+    ],
+    technicalDetails: {
+      architecture: 'User Input ➔ SSE Stream Parser ➔ Typewriter Buffer ➔ GalgameStage View (Sprite + Sound)',
+      engineeringDecisions: [
+        '设计自定义 SSE 流缓冲区，解决大模型生成 Token 间隔不均匀导致的界面打字卡顿。',
+        '采用 CSS 硬件加速与 Web Audio API 异步处理，确保多元素动画维持 60FPS 顺滑。',
+        '支持剧情分支节点树存储与会话全状态快照保存。',
+      ],
+    },
+    repo: 'https://github.com/Annoyinghh/ai-tavern',
   },
 ];
 
-export const skills = [
-  {
-    category: 'AI / LLM',
-    items: ['LangChain', 'RAG', 'ReAct Agent', 'MCP', 'DeepSeek', 'LiteLLM', 'Prompt Engineering'],
-  },
-  {
-    category: '前端',
-    items: ['Vue 3', 'React', 'React Native', 'Next.js', 'Vite', 'Tailwind', 'Streamlit'],
-  },
-  {
-    category: '后端',
-    items: ['Java', 'Spring Boot', 'Python', 'Flask', 'FastAPI', 'Node.js', 'REST API', 'WebSocket'],
-  },
-  {
-    category: '数据 / 存储',
-    items: ['MySQL', 'PostgreSQL', 'SQLite', 'Redis', 'ChromaDB', 'Prisma', 'MyBatis-Plus'],
-  },
-  {
-    category: '工程 / 运维',
-    items: ['Docker', 'Docker Compose', 'Git', 'JWT', 'Knife4j', 'Nginx'],
-  },
+export const otherProjects = [
+  { name: 'AI Video Generator', category: 'AI 工具', repo: 'https://github.com/Annoyinghh/ai-video-generator' },
+  { name: 'Discord Agent', category: 'AI Agent', repo: 'https://github.com/Annoyinghh/DiscordAgent' },
+  { name: 'Personal Blog', category: '全栈 Web', repo: 'https://github.com/Annoyinghh/Personal_bolg' },
+  { name: 'Chilema Food App', category: '全栈后端', repo: 'https://github.com/Annoyinghh/chilema' },
+  { name: 'Wjx Survey Engine', category: '自动化工具', repo: 'https://github.com/Annoyinghh/wjx_survey' },
+  { name: 'Question Helper Proxy', category: '浏览器扩展 / Proxy', repo: 'https://github.com/Annoyinghh/question-helper' },
+  { name: 'Smart Schedule', category: '前端全栈', repo: 'https://github.com/Annoyinghh/schedule' },
+  { name: 'Electronic File Cabinet', category: '桌面工具', repo: 'https://github.com/Annoyinghh/electronic-file-cabinet' },
+  { name: 'USB Folder Sync', category: '系统工具', repo: 'https://github.com/Annoyinghh/usb-folder-sync' },
 ];
 
-export const experience = [
-  {
-    period: 'Present',
-    title: 'B.S. in Computer Science',
-    org: 'Guangdong University of Foreign Studies South China Business College',
-    desc: 'Focusing on software engineering, AI applications and full-stack development.',
-  },
-  // TODO: 在这里追加你的实习 / 工作 / 项目经历，例如：
-  // {
-  //   period: '2025.06 — 2025.09',
-  //   title: 'Software Engineer Intern',
-  //   org: 'Some Company',
-  //   desc: 'What you did and what you achieved.',
-  // },
-];
+export const coreOverview = '专注于用系统思维将复杂工程落地为可信产品：擅长全栈架构、AI Agent 基础设施、实时图像推理与跨端轻量化开发。';
