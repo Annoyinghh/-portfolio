@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root { --bg: #fff8f1; --card: #fffdf9; --ink: #1f1a17; --muted: #6e625a; --dim: #a69a90; --line: #eadfd3; --orange: #ff6b3d; --orange-2: #ffe7dc; --stripe: #fbe3d8; --green: #2f8f5b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 430px; height: 860px; overflow: hidden; background: var(--bg); color: var(--ink); font: 14px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif; display: flex; flex-direction: column; }
+  [data-screen] { display: none; flex: 1; flex-direction: column; padding: 0 18px; overflow: hidden; }
+  body[data-s="preferences"] [data-screen="preferences"], body[data-s="exclusions"] [data-screen="exclusions"], body[data-s="history"] [data-screen="history"] { display: flex; }
+  .status { display: flex; justify-content: space-between; padding: 12px 22px 4px; font-size: 13px; font-weight: 600; }
+  .head { display: flex; align-items: center; gap: 10px; padding: 16px 0 14px; border-bottom: 1px solid var(--line); }
+  .head h1 { font-size: 18px; }
+  .head .back { font-size: 20px; line-height: 1; }
+  .head .right { margin-left: auto; color: var(--muted); font-size: 13px; }
+  .tabs { display: flex; height: 62px; border-top: 1px solid var(--line); background: #fff; }
+  .tabs a { flex: 1; display: grid; place-items: center; align-content: center; gap: 2px; color: var(--dim); font-size: 11px; }
+  .tabs a i { width: 20px; height: 20px; border: 1.8px solid currentColor; border-radius: 6px; }
+  .tabs a.on { color: var(--orange); font-weight: 600; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 700; font-size: 15px; }
+  .btn.primary { background: var(--orange); }
+  .ticket { position: relative; border: 1.5px solid var(--line); border-radius: 12px 12px 0 0; background: var(--card); padding: 16px; }
+  .ticket::after { content: ""; position: absolute; left: -1.5px; right: -1.5px; bottom: -9px; height: 10px; background: radial-gradient(circle at 6px -2px, transparent 6px, var(--card) 6.5px) 0 0 / 12px 10px repeat-x; }
+
+  /* preferences */
+  .steps { display: flex; gap: 6px; margin: 16px 0 6px; }
+  .steps i { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
+  .steps i.on { background: var(--orange); }
+  .step-label { color: var(--muted); font-size: 12.5px; }
+  .q { margin: 10px 0 4px; font-size: 25px; font-weight: 800; line-height: 1.25; }
+  .q-sub { color: var(--muted); font-size: 13px; }
+  .section-t { margin: 16px 0 8px; font-weight: 700; font-size: 14px; }
+  .budget { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .opt { padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); }
+  .opt b { display: block; font-size: 17px; }
+  .opt small { color: var(--muted); font-size: 12px; }
+  .opt.on { border: 2px solid var(--ink); background: var(--orange-2); box-shadow: 3px 3px 0 var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 7px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13.5px; }
+  .chip.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .chip.no { border-color: #e4b3a3; background: #fff1ec; color: #b2432a; text-decoration: line-through; }
+  .walk { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+  .walk .track { position: relative; flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+  .walk .track i { position: absolute; inset: 0 40% 0 0; border-radius: 3px; background: var(--orange); }
+  .walk .track b { position: absolute; left: 60%; top: 50%; width: 22px; height: 22px; translate: -50% -50%; border: 2px solid var(--ink); border-radius: 50%; background: #fff; }
+  .walk span { font-weight: 700; white-space: nowrap; }
+  .foot { margin-top: auto; padding: 12px 0 12px; display: grid; gap: 8px; }
+  .foot small { text-align: center; color: var(--dim); font-size: 12px; }
+
+  /* exclusions */
+  .intro { margin: 14px 0 4px; color: var(--muted); font-size: 13px; }
+  .seg { display: flex; margin: 12px 0; padding: 4px; border-radius: 10px; background: #f3e9df; }
+  .seg span { flex: 1; padding: 7px 0; border-radius: 7px; text-align: center; font-size: 13px; color: var(--muted); }
+  .seg span.on { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px #0001; }
+  .list-t { display: flex; justify-content: space-between; margin: 10px 0 8px; font-weight: 700; }
+  .list-t small { color: var(--dim); font-weight: 400; }
+  .rule { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 12px; margin-bottom: 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); }
+  .rule .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--stripe); font-size: 18px; }
+  .rule b { display: block; font-size: 14.5px; }
+  .rule small { color: var(--muted); font-size: 12px; }
+  .rule .act { color: var(--dim); font-size: 12.5px; }
+  .rule .left { display: block; margin-top: 4px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .rule .left i { display: block; height: 100%; background: var(--orange); }
+  .add { display: flex; align-items: center; justify-content: center; height: 44px; margin-top: 4px; border: 1.5px dashed #d8c8b9; border-radius: 12px; color: var(--muted); font-size: 13.5px; }
+
+  /* history */
+  .sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 6px; }
+  .sum div { padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); }
+  .sum small { color: var(--muted); font-size: 11.5px; }
+  .sum b { display: block; font-size: 20px; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 54px; margin: 10px 0 4px; }
+  .bars i { flex: 1; border-radius: 4px 4px 0 0; background: var(--stripe); }
+  .bars i.on { background: var(--orange); }
+  .bars-x { display: flex; justify-content: space-between; color: var(--dim); font-size: 11px; }
+  .day { margin: 14px 0 6px; color: var(--dim); font-size: 12px; }
+  .rec { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; padding: 11px 12px; margin-bottom: 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); }
+  .rec .ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: repeating-linear-gradient(135deg, var(--stripe) 0 6px, #fff3ec 6px 12px); font-size: 20px; }
+  .rec b { display: block; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+  .rec small { color: var(--muted); font-size: 12px; }
+  .rec .tag { padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; }
+  .t-ate { background: #e4f3ea; color: var(--green); }
+  .t-skip { background: #f2ece6; color: var(--dim); }
+  .t-cool { background: var(--orange-2); color: #c24c26; }
+</style>
+</head>
+<body data-s="preferences">
+
+  <section data-screen="preferences">
+    <div class="head"><span class="back">‹</span><h1>口味问卷</h1><span class="right">跳过</span></div>
+    <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+    <p class="step-label">第 2 步，共 3 步</p>
+    <p class="q">中午一顿，<br>你想花多少？</p>
+    <p class="q-sub">登录后会记住，下次抽签直接按这个来</p>
+    <p class="section-t">人均预算</p>
+    <div class="budget">
+      <div class="opt"><b>¥20 以内</b><small>快餐、面馆</small></div>
+      <div class="opt on"><b>¥20 – 40</b><small>大多数工作日</small></div>
+      <div class="opt"><b>¥40 – 70</b><small>想吃好一点</small></div>
+      <div class="opt"><b>随便</b><small>不限预算</small></div>
+    </div>
+    <p class="section-t">想吃的口味 <span style="color:var(--dim);font-weight:400;font-size:12px">可多选</span></p>
+    <div class="chips"><span class="chip on">川湘</span><span class="chip on">粉面</span><span class="chip">日料</span><span class="chip on">轻食</span><span class="chip">西餐</span><span class="chip">东南亚</span><span class="chip">快餐</span><span class="chip">烧腊</span></div>
+    <p class="section-t">忌口</p>
+    <div class="chips"><span class="chip no">香菜</span><span class="chip no">内脏</span><span class="chip">+ 添加</span></div>
+    <p class="section-t">愿意走多远</p>
+    <div class="walk"><div class="track"><i></i><b></b></div><span>步行 10 分钟</span></div>
+    <div class="foot"><div class="btn primary">下一步 →</div><small>可以随时在「我的」里修改</small></div>
+  </section>
+
+  <section data-screen="exclusions">
+    <div class="head"><span class="back">‹</span><h1>不想去的店</h1><span class="right">5 家</span></div>
+    <p class="intro">抽签前会先把这些店过滤掉。永久排除一直生效，冷却到期后自动恢复。</p>
+    <div class="seg"><span class="on">全部 5</span><span>永久 2</span><span>冷却中 3</span></div>
+    <p class="list-t">冷却中 <small>到期自动回到候选</small></p>
+    <div class="rule"><span class="ic">🍜</span><div><b>和府捞面（望京 SOHO 店）</b><small>连吃两天，冷却 7 天 · 还剩 5 天</small><span class="left"><i style="width:28%"></i></span></div><span class="act">取消</span></div>
+    <div class="rule"><span class="ic">🌶️</span><div><b>铭辛阁川菜·水煮鱼</b><small>上周吃过，冷却 3 天 · 还剩 1 天</small><span class="left"><i style="width:66%"></i></span></div><span class="act">取消</span></div>
+    <div class="rule"><span class="ic">🥗</span><div><b>沙拉主义</b><small>手动冷却 14 天 · 还剩 12 天</small><span class="left"><i style="width:14%"></i></span></div><span class="act">取消</span></div>
+    <p class="list-t">永久排除 <small>不会再抽到</small></p>
+    <div class="rule"><span class="ic">🍗</span><div><b>某某炸鸡汉堡</b><small>出餐太慢 · 10 月 21 日加入</small></div><span class="act">恢复</span></div>
+    <div class="rule"><span class="ic">🍲</span><div><b>老街麻辣烫</b><small>不合口味 · 10 月 9 日加入</small></div><span class="act">恢复</span></div>
+    <div class="add">＋ 从记录里选一家排除</div>
+  </section>
+
+  <section data-screen="history">
+    <div class="head"><h1>摇号记录</h1><span class="right">11 月</span></div>
+    <div class="sum"><div><small>本月抽签</small><b>14 次</b></div><div><small>平均人均</small><b>¥33</b></div><div><small>平均步行</small><b>7 分钟</b></div></div>
+    <div class="bars" id="bars"></div>
+    <div class="bars-x"><span>11/01</span><span>11/08</span><span>今天</span></div>
+    <p class="day">今天 · 11 月 10 日</p>
+    <div class="rec"><span class="ic">🍲</span><div><b>盖码帮·长沙菜馆（望京 SOHO 店）</b><small>291 米 · 人均 ¥47.2 · 换了 1 次</small></div><span class="tag t-ate">去吃了</span></div>
+    <p class="day">昨天 · 11 月 9 日</p>
+    <div class="rec"><span class="ic">🍜</span><div><b>和府捞面（望京 SOHO 店）</b><small>420 米 · 人均 ¥36 · 一次就中</small></div><span class="tag t-cool">冷却中</span></div>
+    <div class="rec"><span class="ic">🥟</span><div><b>喜家德虾仁水饺</b><small>350 米 · 人均 ¥28 · 换掉了</small></div><span class="tag t-skip">跳过</span></div>
+    <p class="day">11 月 7 日</p>
+    <div class="rec"><span class="ic">🌶️</span><div><b>铭辛阁川菜·水煮鱼（望京店）</b><small>298 米 · 人均 ¥60.3 · 换了 2 次</small></div><span class="tag t-ate">去吃了</span></div>
+    <div class="rec"><span class="ic">🍛</span><div><b>吉野家（望京 SOHO 店）</b><small>510 米 · 人均 ¥26 · 一次就中</small></div><span class="tag t-ate">去吃了</span></div>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+<script>
+const s = new URLSearchParams(location.search).get('s') || 'preferences';
+document.body.dataset.s = s;
+const on = { preferences: '我的', exclusions: '排除', history: '记录' }[s];
+document.getElementById('tabs').innerHTML = ['摇号', '排除', '记录', '我的'].map(t => `<a class="${t === on ? 'on' : ''}"><i></i>${t}</a>`).join('');
+const vals = [3, 5, 0, 4, 6, 2, 0, 5, 4, 0, 6];
+document.getElementById('bars').innerHTML = vals.map((v, i) => `<i class="${i === vals.length - 1 ? 'on' : ''}" style="height:${8 + v * 7}px;${v ? '' : 'opacity:.4'}"></i>`).join('');
+</script>
+</body>
+</html>

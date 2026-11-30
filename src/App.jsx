@@ -1,51 +1,36 @@
-import { useState } from 'react';
-import EditorialNav from './components/EditorialNav.jsx';
-import HeroEngraving from './components/HeroEngraving.jsx';
-import ProductStage from './components/ProductStage.jsx';
-import ProjectEditorialGrid from './components/ProjectEditorialGrid.jsx';
-import WorkIndex from './components/WorkIndex.jsx';
-import ClosingStatement from './components/ClosingStatement.jsx';
-import ImageModal from './components/ImageModal.jsx';
-import ScrollToTop from './components/ScrollToTop.jsx';
+import { useEffect } from 'react';
+import Chrome from './components/Chrome.jsx';
+import Cover from './components/Cover.jsx';
+import Experience from './components/Experience.jsx';
+import Works from './components/Works.jsx';
+import { Archive, Colophon, Stack } from './components/Closing.jsx';
 
 export default function App() {
-  const [activeModalImg, setActiveModalImg] = useState(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.dataset.in = 'true';
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
 
-  const handleOpenImage = (src, alt) => {
-    setActiveModalImg({ src, alt });
-  };
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
-      <EditorialNav />
-      <main>
-        {/* 首屏：标题 + 原创四手工程师雕版插画 */}
-        <HeroEngraving />
-
-        {/* 全宽黑色产品演示区 */}
-        <ProductStage onOpenImage={handleOpenImage} />
-
-        {/* 米白色杂志式 2x2 项目网格 */}
-        <ProjectEditorialGrid onOpenImage={handleOpenImage} />
-
-        {/* 开源工程索引 */}
-        <WorkIndex />
-
-        {/* 页尾电蓝巨型裁切文字与联系 */}
-        <ClosingStatement />
+      <a className="skip-link" href="#works">跳到目录</a>
+      <Chrome />
+      <main className="book">
+        <Cover />
+        <Experience />
+        <Works />
+        <Stack />
+        <Archive />
+        <Colophon />
       </main>
-
-      {/* 右下角返回顶部悬浮按钮 */}
-      <ScrollToTop />
-
-      {/* 高清放大 Modal */}
-      {activeModalImg && (
-        <ImageModal
-          src={activeModalImg.src}
-          alt={activeModalImg.alt}
-          onClose={() => setActiveModalImg(null)}
-        />
-      )}
     </>
   );
 }

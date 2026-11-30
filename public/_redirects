@@ -5,6 +5,3 @@
 /images/aitavern_real.png /images/aitavern_real.jpg 301
 /images/1.png /images/1.jpg 301
 
-# Cloudflare Pages SPA fallback
-/* /index.html 200
-

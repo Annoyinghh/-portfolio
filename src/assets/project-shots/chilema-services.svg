@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" width="960" height="570" role="img" aria-labelledby="title description">
+  <title id="title">Chilema 推荐链路与微服务拆分</title>
+  <desc id="description">网页和微信小程序调用推荐主服务，主服务通过 HTTP 读取餐厅数据服务，后者查询百度地图。MySQL 保存登录会话，Redis 用于游客会话、曝光记录和 POI 缓存。</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#221727"/>
+      <stop offset="1" stop-color="#120e1a"/>
+    </linearGradient>
+    <marker id="tip" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+      <path d="M1 1l6 3-6 3" fill="none" stroke="#cba581" stroke-width="1.1"/>
+    </marker>
+  </defs>
+  <rect width="960" height="570" rx="14" fill="url(#paper)"/>
+  <rect x="16" y="16" width="928" height="538" rx="10" fill="none" stroke="#714f65"/>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="47" y="65" font-size="16" letter-spacing="3" fill="#ddb384">CHILEMA / 架构示意</text>
+    <text x="46" y="113" font-size="37" font-weight="650" fill="#fff0dc">一张餐签，两个服务</text>
+    <path d="M47 140h866" stroke="#76586a" stroke-width="1"/>
+    <g fill="none" stroke="#cba581" stroke-width="1.4" marker-end="url(#tip)">
+      <path d="M225 235h36"/>
+      <path d="M467 235h39"/>
+      <path d="M708 235h38"/>
+      <path d="M345 301v61h-64v26"/>
+      <path d="M391 301v61h102v26"/>
+      <path d="M615 301v61h59v26"/>
+    </g>
+    <g fill="#2c2032" stroke="#7b5a70">
+      <rect x="47" y="168" width="177" height="133" rx="8"/>
+      <rect x="263" y="168" width="203" height="133" rx="8" stroke="#d1a779"/>
+      <rect x="508" y="168" width="199" height="133" rx="8" stroke="#b994bf"/>
+      <rect x="748" y="168" width="165" height="133" rx="8"/>
+      <rect x="166" y="390" width="230" height="100" rx="8"/>
+      <rect x="434" y="390" width="359" height="100" rx="8"/>
+    </g>
+    <g fill="#ffebd3" font-size="21" font-weight="650">
+      <text x="65" y="207">用户入口</text>
+      <text x="280" y="207">推荐主服务</text>
+      <text x="526" y="207">餐厅数据服务</text>
+      <text x="765" y="207">百度地图</text>
+      <text x="186" y="428">MySQL</text>
+      <text x="455" y="428">Redis</text>
+    </g>
+    <g fill="#dfc4d6" font-size="15">
+      <text x="65" y="241">Next.js 网页</text><text x="65" y="269">微信小程序</text>
+      <text x="280" y="241">推荐 / 换店 / 偏好</text><text x="280" y="269">会话与反馈</text>
+      <text x="526" y="241">附近检索 / POI 详情</text><text x="526" y="269">地图数据转换与缓存</text>
+      <text x="765" y="241">门店检索</text><text x="765" y="269">地点数据</text>
+      <text x="186" y="461">登录会话与偏好</text>
+      <text x="455" y="461">游客会话、近期曝光、POI 缓存</text>
+    </g>
+    <text x="47" y="527" font-size="14" fill="#c9a79f">同一推荐 API 服务两端 · 门店检索单独部署</text>
+  </g>
+</svg>
