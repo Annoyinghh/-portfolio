@@ -4,7 +4,6 @@ import factoryCollection from '../assets/project-shots/factory-collection.webp?n
 import factoryProduction from '../assets/project-shots/factory-production.webp?no-inline';
 import factoryWide from '../assets/project-shots/factory-wide-current.webp?no-inline';
 import factorySocial from '../assets/project-shots/factory-social-current.webp?no-inline';
-import memoryVault from '../assets/project-shots/memory-vault-current.webp?no-inline';
 import memoryObservatory from '../assets/project-shots/memory-observatory-current.webp?no-inline';
 import memoryGalaxy from '../assets/project-shots/memory-galaxy-current.webp?no-inline';
 import memorySource from '../assets/project-shots/memory-source-current.webp?no-inline';
@@ -35,7 +34,7 @@ import compactPreviews from '../assets/project-shots/compact-previews.json';
 
 const sources = {
   factoryStudio, factoryRelease, factoryCollection, factoryProduction, factoryWide, factorySocial,
-  memoryVault, memoryObservatory, memoryGalaxy, memorySource, memoryEvidence, memoryContext,
+  memoryObservatory, memoryGalaxy, memorySource, memoryEvidence, memoryContext,
   examDaily, examPath, examLesson, examWorked, examPractice, examBank, examAnswer,
   chilemaHome, chilemaTicket, chilemaReroll, chilemaPreferences, chilemaExclusions, chilemaHistory,
   tavernArrival, tavernCommissions, tavernScene, tavernDice, tavernHero, tavernWorkshop, tavernBranches,
@@ -64,8 +63,6 @@ export const projectShots = {
       '界面示意。审片通过的成片按日期排队，选好平台后由扩展填进创作者后台，发布前再人工核对。', '50% 45%'),
   ],
   'agent-memory': [
-    shot('数字档案空间', memoryVault, 'Agent Memory 桌面端的三维数字档案空间，检索函数后高亮源码索引槽位并展开文件路径与调用关系',
-      '桌面端把 Agent 上下文、依赖关系、源码索引和项目记忆放进同一空间，检索符号即可定位文件路径、行号与调用链。', '55% 56%'),
     shot('三维观测台', memoryObservatory, '三维星系里按目录着色的源码节点，选中函数后显示调用关系卡片',
       '界面示意。源码符号按目录着色放进三维星系，选中一个函数就能看到谁调用它、它又调用了谁。', '45% 50%'),
     shot('星系图谱', memoryGalaxy, '以一个函数为中心展开的两跳关系图和右侧节点目录',
