@@ -4,7 +4,7 @@ export const profile = {
   handle: 'Annoyinghh',
   school: '广东外语外贸大学南国商学院',
   major: '计算机科学与技术',
-  emails: ['1875512848@qq.com', 'xzx21875512848@gmail.com'],
+  emails: ['xzx21875512848@gmail.com', '1875512848@qq.com'],
   github: 'https://github.com/Annoyinghh',
   resumeUrl: '/resume.pdf',
 };
@@ -14,48 +14,89 @@ export const cover = {
     { head: '把', hand: '日常遇到的', tail: '问题', stop: '，' },
     { head: '做成', hand: '能用的', tail: '工具', stop: '。', circled: true },
   ],
-  lede: '正在找软件开发方向的实习和兼职。有半年后端实习经历，独立做过 AI Agent、全栈应用和自动化工具。',
-  about: '正在找实习和兼职。后端、AI 应用和全栈 Web 都有做过的项目，方向可以按团队需要来定。',
+  lede: '2026 届计算机本科应届生，随时到岗。做过跨境供应链 ERP 实习、园区能耗平台与工业售后项目，兼顾业务分析与全栈交付。',
+  about: '2026 届应届生，随时到岗。业务分析、数字化项目交付与全栈 / AI 应用都有实战经历，方向可以按团队需要来定。',
 };
 
 export const seeking = {
-  role: '实习 / 兼职',
-  field: '软件开发',
+  role: '应届全职 / 实习',
+  field: '业务分析 · 数字化项目 · 软件开发',
   cities: '广州 · 深圳',
-  citiesNote: '其他城市可谈',
+  citiesNote: '随时到岗，其他城市可谈',
 };
 
 export const experience = {
-  name: '深圳市新创能贸易有限公司',
-  role: '后端研发工程师 · 实习',
-  period: '2025.10 – 2026.03',
-  brief: '后端 · 半年',
-  summary: '在 ERP 供应链模块做后端开发。印刷的数字是接手时的状态，红笔是改完后的结果。',
-  items: [
+  brief: '实习 + 2 项实践',
+  summary: '包含企业实习与两段校企合作 / 兼职交付经历。印刷数字是接手时的状态，红笔是落地后的结果。',
+  roles: [
     {
-      title: '拆微服务，接消息队列',
-      how: '把单体查询逻辑拆成 3 个独立微服务，非实时任务交给消息队列异步处理。',
-      fixes: [
-        { label: '核心接口 QPS', before: '120', hand: '800+' },
-        { label: '平均响应延迟', before: '500 ms', hand: '50 ms' },
+      name: '深圳市新创能贸易有限公司',
+      tag: '企业实习',
+      role: '业务数据与系统研发实习生 · 跨境供应链 ERP',
+      period: '2025.10 – 2026.03',
+      items: [
+        {
+          title: '拆微服务，接消息队列',
+          how: '把单体查询逻辑拆成 3 个独立微服务，非实时任务交给消息队列异步处理。',
+          fixes: [
+            { label: '核心接口 QPS', before: '120', hand: '800+' },
+            { label: '平均响应延迟', before: '500 ms', hand: '50 ms' },
+          ],
+        },
+        {
+          title: '调优百万级数据查询',
+          how: '从慢查询日志定位 N+1 查询和笛卡尔积，用 select_related / prefetch_related 重写关联查询。',
+          fixes: [{ label: '报表查询耗时', before: '12 s', hand: '1.1 s' }],
+        },
+        {
+          title: '搭建每日数据稽核',
+          how: '对接订单、库存与支付团队梳理对账口径，用 Airflow 搭了十余条 DAG，日均稽核 28 万条业务流水并自动推送企业微信。',
+          fixes: [{ label: '告警响应', before: '2 小时', hand: '5 分钟内' }],
+        },
+        {
+          title: '解决并发写入死锁',
+          how: '把出入库的热点行更新改成乐观锁，并加了缓存预热，减少数据库直读。',
+          fixes: [
+            { label: '库存写入死锁', hand: '降为 0' },
+            { label: '数据库读写负载', hand: '−65%' },
+          ],
+        },
       ],
     },
     {
-      title: '调优百万级数据查询',
-      how: '从慢查询日志定位 N+1 查询和笛卡尔积，用 select_related / prefetch_related 重写关联查询。',
-      fixes: [{ label: '报表查询耗时', before: '12 s', hand: '1.1 s' }],
+      name: '广州市十牛信息科技有限公司',
+      tag: '校企合作 / 兼职项目',
+      role: '园区能耗监测与设备故障预警平台 · 业务分析与交付协作',
+      period: '2026.03 – 2026.07',
+      items: [
+        {
+          title: '场景需求拆解与跨角色统筹',
+          how: '面向园区配电与动力设备运维，协助梳理智能电表采集、负荷曲线看板、分级预警工单及运维问答需求，协同产品、Vue 3 前端与现场实施推进联调验收。',
+          fixes: [],
+        },
+        {
+          title: '负荷预测验证与系统集成',
+          how: '配合完成多源时序数据清洗与预测方案对比，推动 FastAPI 推理服务与 Spring Cloud 业务主平台、MySQL 及国产达梦数据库（DM）集成落地。',
+          fixes: [{ label: '短期预测误差', hand: 'MAPE ≤ 6.2%' }],
+        },
+      ],
     },
     {
-      title: '搭建每日数据稽核',
-      how: '用 Airflow 搭了十余条 DAG，每天稽核超过 28 万条订单、库存和支付流水，异常指标自动推送企业微信。',
-      fixes: [{ label: '告警响应', before: '2 小时', hand: '5 分钟内' }],
-    },
-    {
-      title: '解决并发写入死锁',
-      how: '把出入库的热点行更新改成乐观锁，并加了缓存预热，减少数据库直读。',
-      fixes: [
-        { label: '库存写入死锁', hand: '降为 0' },
-        { label: '数据库读写负载', hand: '−65%' },
+      name: '工业终端与智能售后数字化项目（伟图 / 智扫通）',
+      tag: '兼职协作 / 实践',
+      role: '需求梳理与交付支持',
+      period: '2025.03 – 2025.09',
+      items: [
+        {
+          title: '现场弱网容灾与补传闭环',
+          how: '针对工业现场弱网导致的终端数据丢失，推动落地本地 SQLite 缓存与断网重连幂等补传机制，保障现场业务台账连续完整。',
+          fixes: [{ label: '离线记录恢复', hand: '5,000+ 条 100%' }],
+        },
+        {
+          title: '知识库整理与智能客服闭环',
+          how: '按章节与高频 QA 梳理硬件产品手册构建 RAG 知识库，串联物流查询、网点定位与售后工单等 5 类业务接口，落地流式问答助手。',
+          fixes: [{ label: '流式首响应', hand: '< 600 ms' }],
+        },
       ],
     },
   ],
@@ -77,6 +118,7 @@ export const education = [
 ];
 
 export const awards = [
+  { year: '2025', contest: '「正大杯」全国大学生市场调查与分析大赛', level: '省三等奖' },
   { year: '2023', contest: '广东省大学生计算机设计大赛 · 商用机器人赛道', level: '省一等奖' },
   { year: '2023', contest: '第十七届「挑战杯」学术科技作品竞赛', level: '省二等奖' },
   { year: '2023', contest: '广东省计算机设计大赛 · 智能视觉专项赛道', level: '省三等奖' },

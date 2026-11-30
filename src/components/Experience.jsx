@@ -30,26 +30,30 @@ export default function Experience() {
         <p>{experience.summary}</p>
       </header>
 
-      <div className="exp-grid">
-        <header className="exp-side exp-company">
-          <p className="label">实习 · {experience.period}</p>
-          <h3>{experience.name}</h3>
-          <p>{experience.role}</p>
-        </header>
-        <ol className="exp-main exp-items">
-          {experience.items.map(({ title, how, fixes }) => (
-            <li key={title} className="exp-item" data-reveal>
-              <div>
-                <h4>{title}</h4>
-                <p>{how}</p>
-              </div>
-              <dl className="fixes">
-                {fixes.map((fix, order) => <Fix key={fix.label} order={order} {...fix} />)}
-              </dl>
-            </li>
-          ))}
-        </ol>
-      </div>
+      {experience.roles.map(({ name, tag, role, period, items }) => (
+        <div key={name} className="exp-grid exp-role">
+          <header className="exp-side exp-company">
+            <p className="label">{tag} · {period}</p>
+            <h3>{name}</h3>
+            <p>{role}</p>
+          </header>
+          <ol className="exp-main exp-items">
+            {items.map(({ title, how, fixes }) => (
+              <li key={title} className="exp-item" data-reveal data-plain={!fixes.length || undefined}>
+                <div>
+                  <h4>{title}</h4>
+                  <p>{how}</p>
+                </div>
+                {fixes.length > 0 && (
+                  <dl className="fixes">
+                    {fixes.map((fix, order) => <Fix key={fix.label} order={order} {...fix} />)}
+                  </dl>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
 
       <div className="exp-grid exp-more">
         <div className="exp-side">
